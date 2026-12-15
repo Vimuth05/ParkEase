@@ -1,3 +1,4 @@
+
 package com.parkease.repository;
 
 import com.parkease.model.ParkingSlot;
@@ -26,5 +27,4 @@ public class ParkingSlotRepository {
     public void deleteById(String slotId) {
         slots.remove(slotId);
     }
-
 }
