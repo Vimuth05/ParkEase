@@ -67,3 +67,33 @@
 - Successfully implemented and tested the ParkingSlot CRUD REST API.
 - Confirmed successful HTTP 200 responses for the tested operations.
 - Verified the API behaviour using Swagger UI.
+
+## *24 December 2026*
+
+**Work Completed:**
+- Added Bean Validation annotations to the ParkingSlot model using `@NotBlank`.
+- Configured validation for the `slotId`, `slotNumber` and `vehicleType` fields.
+- Enabled request validation in the ParkingSlotController using `@Valid`.
+- Applied validation to both POST and PUT REST API endpoints.
+- Tested the validation functionality through Swagger UI.
+- Verified that invalid requests are rejected with HTTP 400 Bad Request responses.
+- Verified that valid parking slot details are accepted successfully.
+
+**API Testing Performed:**
+- POST – Tested creating a parking slot with an empty slot ID.
+- POST – Tested creating a parking slot with an empty slot number.
+- POST – Successfully created a parking slot with valid details.
+- Verified the expected HTTP 400 responses for invalid input.
+- Verified the HTTP 200 response for valid input.
+
+**Challenges Faced:**
+- Ensured that validation annotations were correctly applied to the model fields.
+- Configured `@Valid` in the controller to activate request validation.
+- Verified the validation behaviour using different input scenarios in Swagger UI.
+
+**Outcome:**
+- Successfully implemented basic input validation for parking slots.
+- Prevented empty or blank values from being accepted for required fields.
+- Confirmed that invalid requests return HTTP 400 Bad Request.
+- Confirmed that valid parking slot requests are processed successfully.
+- Successfully tested the validation functionality through Swagger UI.
