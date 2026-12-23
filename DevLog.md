@@ -1,28 +1,69 @@
-# Development Log
-## 15 Dec 2026	
-### Work Done
-- Created ParkingSlot model and repository	
-### Errors
-- Fixed Java syntax errors	
-### Next Step
-- Develop service layer
 
-## 18 Dec 2026
-### Work Done
-- Created ParkingSlotService and pushed to GitHub
-### Errors
-- None significant
-### Next Step
-- Develop REST controller
+# ParkEase – Daily Development Log
 
-## 23 Dec 2026
-### Work Done
-- Created ParkingSlotController and ran Maven tests
-### Errors
-- None significant
-### Next Step
-- Test API endpoints using Postman
+## 15 December 2026
 
+**Work Completed:**
+- Created the ParkingSlot model class.
+- Defined the attributes slotId, slotNumber, vehicleType and available.
+- Implemented constructors, getters and setters.
+- Created the ParkingSlotRepository class.
+- Implemented an in-memory HashMap to store parking slot information.
+- Added methods to save, retrieve and delete parking slots.
+- Fixed Java syntax errors and successfully executed Maven tests.
 
+**Challenges Faced:**
+- Encountered syntax errors in the repository implementation.
+- Corrected the Optional.ofNullable() statement.
 
+**Outcome:**
+- Successfully implemented and tested the ParkingSlot model and repository.
+- Committed and pushed the repository implementation to GitHub.
 
+---
+
+## 18 December 2026
+
+**Work Completed:**
+- Created the service package.
+- Implemented the ParkingSlotService class.
+- Connected the service layer with ParkingSlotRepository using constructor injection.
+- Implemented service methods for saving, retrieving and deleting parking slots.
+- Executed Maven tests to verify successful compilation.
+
+**Challenges Faced:**
+- Ensured the repository dependency was correctly injected into the service class.
+
+**Outcome:**
+- Successfully implemented the ParkingSlot service layer.
+- Committed and pushed the changes to GitHub.
+
+---
+
+## 23 December 2026
+
+**Work Completed:**
+- Created the ParkingSlotController class.
+- Implemented REST API endpoints for creating, retrieving and deleting parking slots.
+- Configured the controller using Spring REST annotations.
+- Integrated Swagger UI using the Springdoc OpenAPI dependency.
+- Resolved Maven dependency download and offline-mode issues.
+- Successfully accessed the Swagger UI documentation.
+- Tested the REST API endpoints through Swagger UI.
+
+**API Testing Performed:**
+- POST – Created a parking slot successfully.
+- GET – Retrieved all parking slots.
+- GET by ID – Retrieved a parking slot using its ID.
+- DELETE – Deleted a parking slot.
+- Verified the deletion by retrieving all parking slots again.
+
+**Challenges Faced:**
+- Initially encountered a 404 error when accessing Swagger UI.
+- Resolved Maven offline-mode and dependency resolution issues.
+- Successfully configured and accessed Swagger UI.
+
+**Outcome:**
+- Successfully implemented and tested the ParkingSlot CRUD REST API.
+- Confirmed successful HTTP 200 responses for the tested operations.
+- Verified the API behaviour using Swagger UI.

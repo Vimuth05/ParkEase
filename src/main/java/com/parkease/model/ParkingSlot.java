@@ -1,14 +1,22 @@
+
 package com.parkease.model;
+
+import jakarta.validation.constraints.NotBlank;
 
 public class ParkingSlot {
 
+    @NotBlank(message = "Slot ID is required")
     private String slotId;
+
+    @NotBlank(message = "Slot number is required")
     private String slotNumber;
+
+    @NotBlank(message = "Vehicle type is required")
     private String vehicleType;
+
     private boolean available;
 
-    public ParkingSlot(){
-
+    public ParkingSlot() {
     }
 
     public ParkingSlot(String slotId, String slotNumber, String vehicleType, boolean available) {

@@ -32,4 +32,9 @@ public class ParkingSlotService {
     public void deleteParkingSlot(String id) {
         parkingSlotRepository.deleteById(id);
     }
+
+    public ParkingSlot updateParkingSlot(ParkingSlot slot) {
+        return parkingSlotRepository.save(slot);
+    }
+
 }

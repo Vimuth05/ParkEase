@@ -3,6 +3,7 @@ package com.parkease.controller;
 
 import com.parkease.model.ParkingSlot;
 import com.parkease.service.ParkingSlotService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,9 +19,10 @@ public class ParkingSlotController {
     }
 
     @PostMapping
-    public ParkingSlot createParkingSlot(@RequestBody ParkingSlot slot) {
+    public ParkingSlot createParkingSlot(@Valid @RequestBody ParkingSlot slot) {
         return parkingSlotService.saveParkingSlot(slot);
     }
+
 
     @GetMapping
     public List<ParkingSlot> getAllParkingSlots() {
@@ -36,4 +38,15 @@ public class ParkingSlotController {
     public void deleteParkingSlot(@PathVariable String id) {
         parkingSlotService.deleteParkingSlot(id);
     }
+
+
+    @PutMapping("/{id}")
+    public ParkingSlot updateParkingSlot(
+            @PathVariable String id,
+            @Valid @RequestBody ParkingSlot slot) {
+
+        slot.setSlotId(id);
+        return parkingSlotService.updateParkingSlot(slot);
+    }
+
 }
