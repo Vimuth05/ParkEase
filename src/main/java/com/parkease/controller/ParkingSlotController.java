@@ -31,7 +31,7 @@ public class ParkingSlotController {
 
     @GetMapping("/{id}")
     public ParkingSlot getParkingSlotById(@PathVariable String id) {
-        return parkingSlotService.getParkingSlotById(id).orElse(null);
+        return parkingSlotService.getParkingSlotById(id);
     }
 
     @DeleteMapping("/{id}")

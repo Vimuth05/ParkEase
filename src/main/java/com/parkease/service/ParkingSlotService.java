@@ -1,6 +1,7 @@
 
 package com.parkease.service;
 
+import com.parkease.exception.ParkingSlotNotFoundException;
 import com.parkease.model.ParkingSlot;
 import com.parkease.repository.ParkingSlotRepository;
 import org.springframework.stereotype.Service;
@@ -25,8 +26,11 @@ public class ParkingSlotService {
         return parkingSlotRepository.findAll();
     }
 
-    public Optional<ParkingSlot> getParkingSlotById(String id) {
-        return parkingSlotRepository.findById(id);
+    public ParkingSlot getParkingSlotById(String id) {
+        return parkingSlotRepository.findById(id)
+                .orElseThrow(() -> new ParkingSlotNotFoundException(
+                        "Parking slot not found with ID: " + id
+                ));
     }
 
     public void deleteParkingSlot(String id) {
