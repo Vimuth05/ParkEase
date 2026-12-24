@@ -1,5 +1,6 @@
 package com.parkease.service;
 
+import com.parkease.exception.VehicleNotFoundException;
 import com.parkease.model.Vehicle;
 import com.parkease.repository.VehicleRepository;
 import org.springframework.stereotype.Service;
@@ -25,7 +26,7 @@ public class VehicleService {
 
     public Vehicle getVehicleById(String vehicleId) {
         return vehicleRepository.findById(vehicleId)
-                .orElseThrow(() -> new RuntimeException(
+                .orElseThrow(() -> new VehicleNotFoundException(
                         "Vehicle not found with ID: " + vehicleId));
     }
 
@@ -34,7 +35,6 @@ public class VehicleService {
     }
 
     public void deleteVehicle(String vehicleId) {
-        getVehicleById(vehicleId);
         vehicleRepository.deleteById(vehicleId);
     }
 }

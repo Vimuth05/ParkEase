@@ -14,7 +14,13 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public Map<String, String> handleParkingSlotNotFound(
             ParkingSlotNotFoundException ex) {
+        return Map.of("error", ex.getMessage());
+    }
 
+    @ExceptionHandler(VehicleNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, String> handleVehicleNotFound(
+            VehicleNotFoundException ex) {
         return Map.of("error", ex.getMessage());
     }
 }
