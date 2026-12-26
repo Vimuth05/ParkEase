@@ -23,4 +23,11 @@ public class GlobalExceptionHandler {
             VehicleNotFoundException ex) {
         return Map.of("error", ex.getMessage());
     }
+
+    @ExceptionHandler(CarParkNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, String> handleCarParkNotFound(
+            CarParkNotFoundException ex) {
+        return Map.of("error", ex.getMessage());
+    }
 }
