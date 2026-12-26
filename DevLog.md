@@ -1,5 +1,4 @@
-
-# ParkEase – Daily Development Log
+#  Daily Development Log
 
 ## 15 December 2026
 
@@ -68,32 +67,80 @@
 - Confirmed successful HTTP 200 responses for the tested operations.
 - Verified the API behaviour using Swagger UI.
 
-## *24 December 2026*
+---
+
+## 24 December 2026
 
 **Work Completed:**
-- Added Bean Validation annotations to the ParkingSlot model using `@NotBlank`.
-- Configured validation for the `slotId`, `slotNumber` and `vehicleType` fields.
-- Enabled request validation in the ParkingSlotController using `@Valid`.
+- Added Bean Validation annotations to the ParkingSlot model using @NotBlank.
+- Configured validation for the slotId, slotNumber and vehicleType fields.
+- Enabled request validation in the ParkingSlotController using @Valid.
 - Applied validation to both POST and PUT REST API endpoints.
 - Tested the validation functionality through Swagger UI.
-- Verified that invalid requests are rejected with HTTP 400 Bad Request responses.
-- Verified that valid parking slot details are accepted successfully.
+- Implemented custom exception handling for missing parking slots.
+- Created the Vehicle model class with its required attributes.
+- Added constructors, getters, setters and validation to the Vehicle model.
+- Created the VehicleRepository interface and InMemoryVehicleRepository implementation.
+- Implemented the VehicleService using constructor injection.
+- Created the VehicleController with CRUD REST API endpoints.
+- Implemented VehicleNotFoundException and updated the GlobalExceptionHandler.
 
 **API Testing Performed:**
-- POST – Tested creating a parking slot with an empty slot ID.
-- POST – Tested creating a parking slot with an empty slot number.
-- POST – Successfully created a parking slot with valid details.
-- Verified the expected HTTP 400 responses for invalid input.
-- Verified the HTTP 200 response for valid input.
+- Tested creating parking slots with invalid and valid data.
+- Verified HTTP 400 responses for invalid parking slot requests.
+- Tested Vehicle POST, GET, PUT and DELETE operations through Swagger UI.
+- Verified that missing vehicle IDs return HTTP 404 with an appropriate error message.
+- Executed Maven tests successfully.
 
 **Challenges Faced:**
-- Ensured that validation annotations were correctly applied to the model fields.
-- Configured `@Valid` in the controller to activate request validation.
-- Verified the validation behaviour using different input scenarios in Swagger UI.
+- Ensured validation annotations were correctly applied.
+- Configured custom exception handling for missing resources.
+- Resolved issues encountered during Vehicle deletion and retrieval.
+- Ensured that missing vehicle records return HTTP 404 instead of HTTP 500.
 
 **Outcome:**
-- Successfully implemented basic input validation for parking slots.
-- Prevented empty or blank values from being accepted for required fields.
-- Confirmed that invalid requests return HTTP 400 Bad Request.
-- Confirmed that valid parking slot requests are processed successfully.
-- Successfully tested the validation functionality through Swagger UI.
+- Successfully implemented input validation and custom exception handling.
+- Completed the Vehicle model, repository, service and controller.
+- Successfully tested the Vehicle CRUD operations.
+- Committed and pushed the completed Vehicle implementation to GitHub.
+
+---
+
+## 26 December 2026
+
+**Work Completed:**
+- Created the CarPark model class.
+- Defined the attributes `carParkId`, `name`, `location` and `totalSpaces`.
+- Implemented constructors, getters and setters.
+- Added Bean Validation using `@NotBlank`, `@NotNull` and `@Min`.
+- Created the CarParkRepository interface.
+- Implemented InMemoryCarParkRepository using a HashMap.
+- Created the CarParkService class with constructor injection.
+- Implemented create, retrieve, update and delete service methods.
+- Created CarParkNotFoundException.
+- Updated GlobalExceptionHandler to handle missing car park records.
+- Created CarParkController and implemented all five CRUD REST API endpoints.
+- Added Swagger `@Operation` summaries to the endpoints.
+- Enabled request validation using `@Valid`.
+- Successfully executed Maven tests.
+
+**API Testing Performed:**
+- POST – Successfully created a car park (HTTP 201 Created).
+- GET – Successfully retrieved all car parks (HTTP 200 OK).
+- GET by ID – Successfully retrieved a car park using its ID (HTTP 200 OK).
+- PUT – Successfully updated car park details (HTTP 200 OK).
+- DELETE – Successfully deleted a car park (HTTP 204 No Content).
+- GET by ID – Verified that a deleted or nonexistent car park returns HTTP 404 Not Found.
+- Repeated the DELETE test with a fresh record to verify successful deletion.
+
+**Challenges Faced:**
+- Initially entered an incorrect Maven command, resulting in an unknown lifecycle phase error.
+- Encountered an HTTP 404 response during the first DELETE test because the record was already missing.
+- Created a fresh car park record and repeated the deletion test to verify the correct behaviour.
+
+**Outcome:**
+- Successfully implemented the CarPark model, repository, service and controller.
+- Completed and tested all five CarPark CRUD endpoints through Swagger UI.
+- Verified successful HTTP responses for creation, retrieval, updating and deletion.
+- Confirmed custom handling of missing car park records.
+- CarPark implementation tested successfully and ready for Git commit and push.
