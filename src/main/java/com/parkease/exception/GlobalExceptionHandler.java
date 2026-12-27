@@ -30,4 +30,10 @@ public class GlobalExceptionHandler {
             CarParkNotFoundException ex) {
         return Map.of("error", ex.getMessage());
     }
+
+    @ExceptionHandler(SpaceNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, String> handleSpaceNotFound(SpaceNotFoundException ex) {
+        return Map.of("error", ex.getMessage());
+    }
 }

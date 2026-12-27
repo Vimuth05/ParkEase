@@ -1,7 +1,20 @@
+
 package com.parkease.model;
 
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import jakarta.validation.constraints.NotBlank;
 
+@JsonTypeInfo(
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.PROPERTY,
+        property = "spaceType"
+)
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = StandardSpace.class, name = "STANDARD"),
+        @JsonSubTypes.Type(value = AccessibleSpace.class, name = "ACCESSIBLE"),
+        @JsonSubTypes.Type(value = EvChargingSpace.class, name = "EV_CHARGING")
+})
 public abstract class Space {
 
     @NotBlank(message = "Space ID is required")

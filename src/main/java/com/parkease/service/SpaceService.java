@@ -1,5 +1,6 @@
 package com.parkease.service;
 
+import com.parkease.exception.SpaceNotFoundException;
 import com.parkease.model.Space;
 import com.parkease.repository.SpaceRepository;
 import org.springframework.stereotype.Service;
@@ -26,7 +27,7 @@ public class SpaceService {
     public Space getSpaceById(String spaceId) {
         return spaceRepository.findById(spaceId)
                 .orElseThrow(() ->
-                        new RuntimeException("Space not found with ID: " + spaceId));
+                        new SpaceNotFoundException("Space not found with ID: " + spaceId));
     }
 
     public Space updateSpace(String spaceId, Space updatedSpace) {
