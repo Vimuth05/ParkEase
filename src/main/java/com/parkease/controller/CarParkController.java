@@ -1,7 +1,9 @@
 package com.parkease.controller;
 
 import com.parkease.model.CarPark;
+import com.parkease.model.Space;
 import com.parkease.service.CarParkService;
+import com.parkease.service.SpaceService;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -14,9 +16,13 @@ import java.util.List;
 public class CarParkController {
 
     private final CarParkService carParkService;
+    private final SpaceService spaceService;
 
-    public CarParkController(CarParkService carParkService) {
+    public CarParkController(
+            CarParkService carParkService,
+            SpaceService spaceService) {
         this.carParkService = carParkService;
+        this.spaceService = spaceService;
     }
 
     @PostMapping
@@ -52,5 +58,12 @@ public class CarParkController {
     @Operation(summary = "Delete a car park")
     public void deleteCarPark(@PathVariable String id) {
         carParkService.deleteCarPark(id);
+    }
+
+    @GetMapping("/{id}/spaces")
+    @Operation(summary = "Get all spaces belonging to a car park")
+    public List<Space> getSpacesByCarParkId(@PathVariable String id) {
+        carParkService.getCarParkById(id);
+        return spaceService.getSpacesByCarParkId(id);
     }
 }
