@@ -1,3 +1,4 @@
+
 package com.parkease.exception;
 
 import org.springframework.http.HttpStatus;
@@ -33,7 +34,16 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(SpaceNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public Map<String, String> handleSpaceNotFound(SpaceNotFoundException ex) {
+    public Map<String, String> handleSpaceNotFound(
+            SpaceNotFoundException ex) {
+        return Map.of("error", ex.getMessage());
+    }
+
+    // Handle invalid parking session operations
+    @ExceptionHandler(IllegalStateException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public Map<String, String> handleIllegalState(
+            IllegalStateException ex) {
         return Map.of("error", ex.getMessage());
     }
 }
