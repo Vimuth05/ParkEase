@@ -50,4 +50,10 @@ public class VehicleController {
     public void deleteVehicle(@PathVariable String id) {
         vehicleService.deleteVehicle(id);
     }
+
+    @Operation(summary = "Search vehicles by registration number, type or owner name")
+    @GetMapping("/search")
+    public List<Vehicle> searchVehicles(@RequestParam String keyword) {
+        return vehicleService.searchVehicles(keyword);
+    }
 }

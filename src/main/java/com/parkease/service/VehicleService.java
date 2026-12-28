@@ -37,4 +37,15 @@ public class VehicleService {
     public void deleteVehicle(String vehicleId) {
         vehicleRepository.deleteById(vehicleId);
     }
+
+    public List<Vehicle> searchVehicles(String keyword) {
+        String searchKeyword = keyword.toLowerCase().trim();
+
+        return vehicleRepository.findAll().stream()
+                .filter(vehicle ->
+                        vehicle.getRegistrationNumber().toLowerCase().contains(searchKeyword)
+                                || vehicle.getVehicleType().toLowerCase().contains(searchKeyword)
+                                || vehicle.getOwnerName().toLowerCase().contains(searchKeyword))
+                .toList();
+    }
 }

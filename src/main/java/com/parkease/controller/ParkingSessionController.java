@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/parking-sessions")
@@ -53,6 +54,12 @@ public class ParkingSessionController {
                 id,
                 request.hourlyRate()
         );
+    }
+
+    @GetMapping("/summary")
+    @Operation(summary = "Get parking management summary statistics")
+    public Map<String, Long> getParkingSummary() {
+        return parkingSessionService.getParkingSummary();
     }
 
     public record StartSessionRequest(

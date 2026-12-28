@@ -4,13 +4,13 @@ import com.parkease.model.ParkingSession;
 import com.parkease.model.Space;
 import com.parkease.repository.ParkingSessionRepository;
 import com.parkease.strategy.ParkingChargeStrategy;
-
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @Service
@@ -19,21 +19,23 @@ public class ParkingSessionService {
     private final ParkingSessionRepository parkingSessionRepository;
     private final VehicleService vehicleService;
     private final SpaceService spaceService;
+    private final CarParkService carParkService;
     private final ParkingChargeStrategy parkingChargeStrategy;
 
     public ParkingSessionService(
             ParkingSessionRepository parkingSessionRepository,
             VehicleService vehicleService,
             SpaceService spaceService,
+            CarParkService carParkService,
             ParkingChargeStrategy parkingChargeStrategy) {
 
         this.parkingSessionRepository = parkingSessionRepository;
         this.vehicleService = vehicleService;
         this.spaceService = spaceService;
+        this.carParkService = carParkService;
         this.parkingChargeStrategy = parkingChargeStrategy;
     }
 
-    // Start a new parking session
     public ParkingSession startSession(
             String vehicleId,
             String spaceId,
@@ -44,8 +46,7 @@ public class ParkingSessionService {
         Space space = spaceService.getSpaceById(spaceId);
 
         if (!space.isAvailable()) {
-            throw new IllegalStateException(
-                    "Parking space is already in use");
+            throw new IllegalStateException("Parking space is already in use");
         }
 
         boolean hasActiveSession = parkingSessionRepository.findAll()
@@ -74,12 +75,10 @@ public class ParkingSessionService {
         return parkingSessionRepository.save(session);
     }
 
-    // Get all parking sessions
     public List<ParkingSession> getAllSessions() {
         return parkingSessionRepository.findAll();
     }
 
-    // Get a parking session by ID
     public ParkingSession getSessionById(String sessionId) {
         return parkingSessionRepository.findById(sessionId)
                 .orElseThrow(() ->
@@ -87,7 +86,6 @@ public class ParkingSessionService {
                                 "Parking session not found with ID: " + sessionId));
     }
 
-    // End a parking session and calculate the charge
     public ParkingSession endSession(String sessionId, double hourlyRate) {
 
         ParkingSession session = getSessionById(sessionId);
@@ -109,20 +107,50 @@ public class ParkingSessionService {
 
         Space space = spaceService.getSpaceById(session.getSpaceId());
 
-        // Calculate charge using the selected pricing strategy
         BigDecimal totalCharge = parkingChargeStrategy.calculateCharge(
-                session,
-                space,
-                hours,
-                hourlyRate
-        );
+                session, space, hours, hourlyRate);
 
         session.setTotalCharge(totalCharge);
 
-        // Make the parking space available again
         space.setAvailable(true);
         spaceService.updateSpace(session.getSpaceId(), space);
 
         return parkingSessionRepository.save(session);
+    }
+
+    // Generate parking management summary using Java Streams
+    public Map<String, Long> getParkingSummary() {
+
+        List<Space> spaces = spaceService.getAllSpaces();
+        List<ParkingSession> sessions = parkingSessionRepository.findAll();
+
+        long totalSpaces = spaces.size();
+
+        long availableSpaces = spaces.stream()
+                .filter(Space::isAvailable)
+                .count();
+
+        long occupiedSpaces = spaces.stream()
+                .filter(space -> !space.isAvailable())
+                .count();
+
+        long activeSessions = sessions.stream()
+                .filter(ParkingSession::isActive)
+                .count();
+
+        long completedSessions = sessions.stream()
+                .filter(session -> !session.isActive())
+                .count();
+
+        long totalCarParks = carParkService.getAllCarParks().size();
+
+        return Map.of(
+                "totalCarParks", totalCarParks,
+                "totalSpaces", totalSpaces,
+                "availableSpaces", availableSpaces,
+                "occupiedSpaces", occupiedSpaces,
+                "activeSessions", activeSessions,
+                "completedSessions", completedSessions
+        );
     }
 }
