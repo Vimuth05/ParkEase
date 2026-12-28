@@ -68,4 +68,42 @@ class ParkingAvailabilityReportServiceTest {
         assertEquals(0, report.getOccupiedSpaces());
         assertEquals(0.0, report.getAvailabilityPercentage(), 0.01);
     }
+
+    @Test
+    void shouldGenerateReportsForAllCarParks() {
+        CarPark carPark1 = new CarPark(
+                "CP001", "Main Car Park", "Colombo", 2);
+
+        CarPark carPark2 = new CarPark(
+                "CP002", "City Car Park", "Kandy", 3);
+
+        when(carParkService.getAllCarParks())
+                .thenReturn(List.of(carPark1, carPark2));
+
+        when(spaceService.getSpacesByCarParkId("CP001"))
+                .thenReturn(List.of(
+                        new StandardSpace("S001", "A1", "CP001", true),
+                        new StandardSpace("S002", "A2", "CP001", false)
+                ));
+
+        when(spaceService.getSpacesByCarParkId("CP002"))
+                .thenReturn(List.of(
+                        new StandardSpace("S003", "B1", "CP002", true)
+                ));
+
+        List<ParkingAvailabilityReport> reports =
+                reportService.generateReports();
+
+        assertEquals(2, reports.size());
+
+        assertEquals("CP001", reports.get(0).getCarParkId());
+        assertEquals(2, reports.get(0).getTotalSpaces());
+        assertEquals(50.0, reports.get(0).getAvailabilityPercentage(), 0.01);
+
+        assertEquals("CP002", reports.get(1).getCarParkId());
+        assertEquals(1, reports.get(1).getTotalSpaces());
+        assertEquals(100.0, reports.get(1).getAvailabilityPercentage(), 0.01);
+
+        verify(carParkService).getAllCarParks();
+    }
 }
