@@ -1,5 +1,23 @@
 # Daily Development Log 
 
+## 13 December 2026
+
+**Work Completed:**
+- Created the ParkEase Spring Boot project.
+- Configured the initial Maven project structure.
+- Set up the project in IntelliJ IDEA.
+- Initialised the Git repository.
+- Created the initial project structure and pushed it to GitHub.
+
+**Challenges Faced:**
+- Configuring the Spring Boot project.
+- Understanding the initial Maven project structure.
+- Setting up Git and connecting the project to GitHub.
+
+**Outcome:**
+- Successfully established the initial ParkEase project.
+- Prepared the development environment for implementation.
+
 ## 15 December 2026
 
 **Work Completed:**
