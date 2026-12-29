@@ -1,4 +1,3 @@
-
 package com.parkease.exception;
 
 import org.springframework.http.HttpStatus;
@@ -44,6 +43,13 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.CONFLICT)
     public Map<String, String> handleIllegalState(
             IllegalStateException ex) {
+        return Map.of("error", ex.getMessage());
+    }
+
+    @ExceptionHandler(ParkingSessionNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, String> handleParkingSessionNotFound(
+            ParkingSessionNotFoundException ex) {
         return Map.of("error", ex.getMessage());
     }
 }

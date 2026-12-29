@@ -1,5 +1,6 @@
 package com.parkease.service;
 
+import com.parkease.exception.ParkingSessionNotFoundException;
 import com.parkease.model.CarPark;
 import com.parkease.model.ParkingSession;
 import com.parkease.model.Space;
@@ -48,8 +49,6 @@ class ParkingSessionServiceTest {
     void shouldStartParkingSessionSuccessfully() {
         Space space = new StandardSpace(
                 "S001", "A1", "CP001", true);
-
-        ParkingSession savedSession = new ParkingSession();
 
         when(spaceService.getSpaceById("S001")).thenReturn(space);
         when(parkingSessionRepository.findAll()).thenReturn(List.of());
@@ -179,6 +178,24 @@ class ParkingSessionServiceTest {
                 .calculateCharge(any(), any(), anyDouble(), anyDouble());
         verify(parkingSessionRepository, never())
                 .save(any(ParkingSession.class));
+    }
+
+    @Test
+    void shouldThrowExceptionWhenParkingSessionDoesNotExist() {
+        when(parkingSessionRepository.findById("INVALID"))
+                .thenReturn(Optional.empty());
+
+        ParkingSessionNotFoundException exception = assertThrows(
+                ParkingSessionNotFoundException.class,
+                () -> parkingSessionService.getSessionById("INVALID")
+        );
+
+        assertEquals(
+                "Parking session not found with ID: INVALID",
+                exception.getMessage()
+        );
+
+        verify(parkingSessionRepository).findById("INVALID");
     }
 
     @Test

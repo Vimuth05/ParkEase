@@ -1,5 +1,6 @@
 package com.parkease.service;
 
+import com.parkease.exception.ParkingSessionNotFoundException;
 import com.parkease.model.ParkingSession;
 import com.parkease.model.Space;
 import com.parkease.repository.ParkingSessionRepository;
@@ -81,9 +82,9 @@ public class ParkingSessionService {
 
     public ParkingSession getSessionById(String sessionId) {
         return parkingSessionRepository.findById(sessionId)
-                .orElseThrow(() ->
-                        new RuntimeException(
-                                "Parking session not found with ID: " + sessionId));
+                .orElseThrow(() -> new ParkingSessionNotFoundException(
+                        "Parking session not found with ID: " + sessionId
+                ));
     }
 
     public ParkingSession endSession(String sessionId, double hourlyRate) {
