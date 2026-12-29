@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Repository
 public class InMemorySpaceRepository implements SpaceRepository {
@@ -33,5 +34,12 @@ public class InMemorySpaceRepository implements SpaceRepository {
     @Override
     public void deleteById(String spaceId) {
         spaces.remove(spaceId);
+    }
+
+    @Override
+    public List<Space> findByCarParkId(String carParkId) {
+        return spaces.values().stream()
+                .filter(space -> space.getCarParkId().equals(carParkId))
+                .collect(Collectors.toList());
     }
 }
