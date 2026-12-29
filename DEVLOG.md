@@ -1,18 +1,18 @@
-# Daily Development Log
+# Daily Development Log 
 
 ## 15 December 2026
 
 **Work Completed:**
-- Created the ParkingSlot model class.
+- Created the `ParkingSlot` model class.
 - Defined the main parking slot attributes, including slot ID, slot number, vehicle type and availability.
 - Implemented constructors, getters and setters.
-- Created the ParkingSlotRepository class.
-- Implemented an in-memory storage mechanism using a HashMap.
+- Created the `ParkingSlotRepository` and its in-memory implementation.
+- Implemented an in-memory storage mechanism using a Java `HashMap`.
 - Added repository methods to save, retrieve, find and delete parking slots.
 
 **Challenges Faced:**
 - Understanding how to organise model and repository classes within the Spring Boot project.
-- Implementing an in-memory data storage mechanism using Java collections.
+- Implementing in-memory data storage using Java collections.
 
 **Outcome:**
 - Successfully created the ParkingSlot model and repository.
@@ -23,7 +23,7 @@
 ## 18 December 2026
 
 **Work Completed:**
-- Created the ParkingSlotService class.
+- Created the `ParkingSlotService` class.
 - Implemented the service layer to manage parking slot operations.
 - Added methods to create and retrieve parking slots.
 - Implemented functionality to retrieve all parking slots.
@@ -35,7 +35,7 @@
 **Challenges Faced:**
 - Understanding the separation of responsibilities between repository and service layers.
 - Handling parking slot retrieval using unique identifiers.
-- Implementing the service methods while maintaining a layered architecture.
+- Implementing service methods while maintaining a layered architecture.
 
 **Outcome:**
 - Successfully implemented the ParkingSlotService.
@@ -47,7 +47,7 @@
 ## 23 December 2026
 
 **Work Completed:**
-- Created the ParkingSlotController class.
+- Created the `ParkingSlotController` class.
 - Implemented REST API endpoints for parking slot management.
 - Added POST endpoint to create parking slots.
 - Added GET endpoints to retrieve all parking slots and retrieve a specific parking slot by ID.
@@ -55,13 +55,13 @@
 - Added DELETE endpoint to remove a parking slot.
 - Integrated the controller with the ParkingSlotService.
 - Integrated Swagger UI using the Springdoc OpenAPI dependency.
-- Configured and tested the REST API endpoints through Swagger UI.
+- Configured and tested REST API endpoints through Swagger UI.
 - Resolved Maven configuration and execution issues.
 
 **Challenges Faced:**
 - Configuring the REST controller and mapping HTTP requests to service methods.
 - Resolving Maven execution and dependency-related issues.
-- Configuring Swagger UI to document and test the API endpoints.
+- Configuring Swagger UI to document and test API endpoints.
 
 **Outcome:**
 - Successfully implemented the ParkingSlot REST API.
@@ -75,19 +75,19 @@
 **Work Completed:**
 - Added input validation to the ParkingSlot model using Jakarta validation annotations.
 - Implemented custom exception handling for missing parking slots.
-- Created the GlobalExceptionHandler to manage application exceptions.
-- Created the Vehicle model class.
+- Created the `GlobalExceptionHandler` to manage application exceptions.
+- Created the `Vehicle` model class.
 - Defined vehicle attributes, including vehicle ID, registration number, vehicle type and owner name.
 - Added validation annotations to the Vehicle model.
-- Created the VehicleRepository interface.
-- Implemented InMemoryVehicleRepository using a HashMap.
-- Created the VehicleService class.
+- Created the `VehicleRepository` interface.
+- Implemented `InMemoryVehicleRepository` using a HashMap.
+- Created the `VehicleService` class.
 - Implemented vehicle creation, retrieval, updating and deletion operations.
-- Created the VehicleController with REST API endpoints.
+- Created the `VehicleController` with REST API endpoints.
 - Added Swagger operation summaries to the Vehicle API endpoints.
-- Created VehicleNotFoundException.
+- Created `VehicleNotFoundException`.
 - Integrated vehicle-related exception handling into the GlobalExceptionHandler.
-- Tested the Vehicle CRUD operations through Swagger UI.
+- Tested Vehicle CRUD operations through Swagger UI.
 - Verified that requesting a nonexistent vehicle ID returned HTTP 404 Not Found.
 
 **Challenges Faced:**
@@ -107,20 +107,20 @@
 ## 26 December 2026
 
 **Work Completed:**
-- Created the CarPark model class.
+- Created the `CarPark` model class.
 - Defined CarPark attributes, including car park ID, name, location and total spaces.
 - Added validation annotations to the CarPark model.
-- Created the CarParkRepository interface.
-- Implemented InMemoryCarParkRepository using a HashMap.
-- Created the CarParkService class.
+- Created the `CarParkRepository` interface.
+- Implemented `InMemoryCarParkRepository` using a HashMap.
+- Created the `CarParkService` class.
 - Implemented methods to create, retrieve, update and delete car parks.
 - Added functionality to check whether a car park exists before deletion.
-- Created CarParkNotFoundException.
+- Created `CarParkNotFoundException`.
 - Updated the GlobalExceptionHandler to handle missing car parks.
-- Created the CarParkController.
+- Created the `CarParkController`.
 - Implemented REST API endpoints for CarPark CRUD operations.
-- Added Swagger @Operation summaries to the controller endpoints.
-- Tested the CarPark endpoints through Swagger UI.
+- Added Swagger `@Operation` summaries to the controller endpoints.
+- Implemented an endpoint to retrieve parking spaces belonging to a particular car park.
 
 **API Testing Performed:**
 - POST – Successfully created a car park.
@@ -128,18 +128,20 @@
 - GET by ID – Retrieved a specific car park.
 - PUT – Successfully updated car park details.
 - DELETE – Successfully deleted a car park.
+- GET spaces – Retrieved spaces associated with a car park.
 - GET by ID – Verified that a nonexistent car park returned HTTP 404 Not Found.
 
 **Challenges Faced:**
 - Implementing validation for car park information.
 - Connecting the repository, service and controller layers.
+- Managing the relationship between car parks and parking spaces.
 - Ensuring that missing car park records were handled correctly.
-- Resolving minor coding and Maven command errors during development.
 
 **Outcome:**
 - Successfully implemented the CarPark management module.
-- Completed and tested all CarPark CRUD endpoints.
-- Verified the API responses through Swagger UI.
+- Completed and tested CarPark CRUD endpoints.
+- Implemented the one-to-many relationship between car parks and parking spaces.
+- Verified API responses through Swagger UI.
 - Successfully executed Maven tests.
 
 ---
@@ -147,20 +149,20 @@
 ## 27 December 2026
 
 **Work Completed:**
-- Created the abstract Space model class.
+- Created the abstract `Space` model class.
 - Defined common parking space attributes, including space ID, space number, car park ID and availability.
-- Implemented StandardSpace, AccessibleSpace and EvChargingSpace subclasses.
+- Implemented `StandardSpace`, `AccessibleSpace` and `EvChargingSpace` subclasses.
 - Applied inheritance and polymorphism to the parking space hierarchy.
-- Implemented the calculateCost() method in each subclass.
+- Implemented the `calculateCost()` method in each subclass.
 - Configured Jackson polymorphic annotations to support different parking space types.
-- Created the SpaceRepository interface.
-- Implemented InMemorySpaceRepository using a HashMap.
-- Created the SpaceService class using constructor injection.
+- Created the `SpaceRepository` interface.
+- Implemented `InMemorySpaceRepository` using a HashMap.
+- Created the `SpaceService` class using constructor injection.
 - Implemented service methods for creating, retrieving, updating and deleting parking spaces.
-- Created SpaceNotFoundException.
+- Created `SpaceNotFoundException`.
 - Updated GlobalExceptionHandler to handle missing parking spaces.
-- Created SpaceController with CRUD REST API endpoints.
-- Added Swagger @Operation summaries to the controller endpoints.
+- Created `SpaceController` with CRUD REST API endpoints.
+- Added Swagger `@Operation` summaries to the controller endpoints.
 
 **API Testing Performed:**
 - POST – Successfully created a Standard parking space.
@@ -191,26 +193,28 @@
 ## 28 December 2026
 
 **Work Completed:**
-- Created the ParkingSession model class.
+- Created the `ParkingSession` model class.
 - Defined parking session attributes, including session ID, vehicle ID, space ID, start time, end time, active status, permit holder status and total charge.
-- Created the ParkingSessionRepository interface.
-- Implemented InMemoryParkingSessionRepository using a HashMap.
-- Created the ParkingChargeStrategy interface.
-- Implemented VariantAStrategy and VariantBStrategy to support different parking pricing rules.
+- Created the `ParkingSessionRepository` interface.
+- Implemented `InMemoryParkingSessionRepository` using a HashMap.
+- Created the `ParkingChargeStrategy` interface.
+- Implemented `VariantAStrategy` and `VariantBStrategy` to support different parking pricing rules.
 - Implemented Variant B to allow permit holders to park free of charge.
-- Created PricingStrategyConfig to select the pricing strategy based on the application properties.
-- Configured the selected pricing variant in application.properties.
-- Created the ParkingSessionService class using constructor injection.
+- Created `PricingStrategyConfig` to select the pricing strategy based on application properties.
+- Configured the selected pricing variant in `application.properties`.
+- Created the `ParkingSessionService` class using constructor injection.
 - Implemented the start parking session operation.
-- Added validation to check whether the vehicle and parking space exist.
-- Implemented business rules to prevent a parking space that is already in use from being assigned to another session.
+- Added checks to verify whether the vehicle and parking space exist.
+- Implemented a business rule to prevent an occupied parking space from being assigned to another session.
 - Implemented a second business rule to prevent a vehicle from having multiple active parking sessions.
 - Implemented the end parking session operation.
 - Added parking duration calculation and parking charge calculation.
 - Implemented functionality to make a parking space available again after ending a session.
-- Created ParkingSessionController.
+- Created the `ParkingSessionController`.
 - Implemented REST API endpoints to start, retrieve and end parking sessions.
-- Added Swagger @Operation summaries to the endpoints.
+- Added a parking summary endpoint to provide parking statistics.
+- Used Java Streams to calculate parking summary information.
+- Added Swagger `@Operation` summaries to the endpoints.
 - Updated GlobalExceptionHandler to handle business rule violations using HTTP 409 Conflict.
 
 **API Testing Performed:**
@@ -220,9 +224,21 @@
 - GET by ID – Retrieved a specific parking session.
 - PUT – Successfully ended a parking session.
 - Verified that an occupied parking space could not be assigned to another session.
-- Verified that ending a session restored the parking space availability.
+- Verified that a vehicle with an active session could not start another session.
+- Verified that ending a session restored parking space availability.
 - Tested Variant B and confirmed that a permit holder received a parking charge of 0.00.
-- Executed Maven tests and confirmed BUILD SUCCESS.
+- Executed Maven tests successfully.
+
+**Automated Testing:**
+- Created `ParkingSessionServiceTest` using JUnit and Mockito.
+- Tested successful parking session creation.
+- Tested rejection of occupied parking spaces.
+- Tested prevention of multiple active sessions for the same vehicle.
+- Tested parking session completion and charge calculation.
+- Tested rejection of an already-ended session.
+- Tested handling of a nonexistent parking session.
+- Tested parking summary calculations.
+- Confirmed that all seven ParkingSession service tests passed.
 
 **Challenges Faced:**
 - Implementing the parking session workflow across multiple service classes.
@@ -231,22 +247,67 @@
 - Implementing the Strategy design pattern to support different pricing variants.
 - Configuring Spring to select the appropriate pricing strategy through application properties.
 - Handling business rule violations using appropriate HTTP response codes.
+- Writing unit tests for the parking session business logic.
 
 **Outcome:**
 - Successfully implemented the ParkingSession management module.
 - Completed the parking session start and end operations.
-- Implemented the two main parking session business rules.
-- Successfully integrated the Variant B free parking rule for permit holders.
+- Implemented both required parking session business rules.
+- Integrated the Variant B free parking rule for permit holders.
+- Implemented parking charge calculation using the Strategy design pattern.
+- Implemented the parking summary endpoint.
 - Verified that parking spaces became available after sessions ended.
 - Successfully tested the parking session workflow through Swagger UI.
+- Confirmed that all seven ParkingSession service tests passed.
 - Maven tests completed successfully.
-- Prepared the completed Parking Session feature for Git commit and push.
+
+---
+
+## 29 December 2026
+
+**Work Completed:**
+- Introduced a generic `CrudStore<K, T>` repository interface to improve repository reusability.
+- Updated the VehicleRepository, CarParkRepository, SpaceRepository and ParkingSessionRepository interfaces to extend the generic CRUD interface.
+- Updated the in-memory Space repository implementation to support searching for spaces by car park ID.
+- Implemented the Parking Availability Report personal extension.
+- Created the `ParkingAvailabilityReport` model class.
+- Created `ParkingAvailabilityReportService` to generate parking availability reports for individual car parks and across all car parks.
+- Implemented calculations for total spaces, available spaces, occupied spaces and availability percentages.
+- Created the `ParkingAvailabilityReportController` and its REST API endpoint.
+- Added automated tests for the Parking Availability Report service and controller.
+- Improved the GlobalExceptionHandler by adding validation error responses for invalid request data.
+- Added Swagger `@Operation` summaries to all ParkingSlotController endpoints.
+- Reviewed Swagger operation summary coverage across the REST API controllers.
+
+**Testing Performed:**
+- Executed the Maven test suite using `.\mvnw.cmd test`.
+- Confirmed that all 17 automated tests passed with no failures or errors.
+- Tested invalid vehicle input through Swagger UI.
+- Verified that invalid input returned HTTP 400 Bad Request with a meaningful validation message.
+- Tested the Parking Availability Report endpoint through Swagger UI.
+- Verified that availability reports returned the expected parking space counts and percentages.
+
+**Challenges Faced:**
+- Designing a reusable generic repository interface.
+- Maintaining compatibility between the generic repository and existing repository implementations.
+- Calculating parking availability information accurately.
+- Configuring meaningful validation error responses.
+- Writing automated tests for the personal extension.
+- Ensuring API documentation remained consistent across controllers.
+
+**Outcome:**
+- Improved repository design through generic CRUD functionality.
+- Implemented the Parking Availability Report personal extension.
+- Strengthened input validation and exception handling.
+- Completed Swagger operation summaries for the ParkingSlotController.
+- Successfully executed all 17 automated tests.
+- Committed and pushed the latest Swagger documentation improvements to GitHub.
 
 ---
 
 # Overall Development Progress
 
-During this development period, the following components were implemented:
+During this development period, the following components and features were implemented:
 
 1. ParkingSlot management.
 2. Vehicle management.
@@ -259,6 +320,10 @@ During this development period, the following components were implemented:
 9. Swagger UI integration for API documentation and testing.
 10. Custom exception handling and input validation.
 11. In-memory data storage using Java HashMap collections.
+12. Generic repository design using the CrudStore interface.
+13. Parking Availability Report personal extension.
+14. Automated testing using JUnit and Mockito.
+15. Parking summary calculations using Java Streams.
 
 **Development Environment:**
 - Java
@@ -267,8 +332,8 @@ During this development period, the following components were implemented:
 - IntelliJ IDEA
 - Swagger UI / Springdoc OpenAPI
 - Git and GitHub
-- JUnit testing
+- JUnit and Mockito
 
 **Overall Outcome:**
 
-Successfully developed the main model, repository, service and controller components for the ParkEase parking management application. Implemented REST API functionality, object-oriented programming concepts, pricing strategies and business rules, with API testing performed through Swagger UI.
+Successfully developed the main model, repository, service and controller components for the ParkEase parking management application. Implemented the required REST API functionality, object-oriented programming concepts, pricing strategies, business rules and personal extension. Automated tests and Swagger UI were used to verify the application's functionality.

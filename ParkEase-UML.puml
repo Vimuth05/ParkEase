@@ -1,0 +1,111 @@
+@startuml ParkEase_UML
+
+title ParkEase - UML Class Diagram
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+
+package "Model" {
+
+    class CarPark {
+        - carParkId : String
+        - name : String
+        - location : String
+        - totalSpaces : Integer
+    }
+
+    abstract class Space {
+        - spaceId : String
+        - spaceNumber : String
+        - carParkId : String
+        - available : boolean
+        + calculateCost(hours, hourlyRate) : double
+    }
+
+    class StandardSpace
+    class AccessibleSpace
+    class EvChargingSpace
+
+    class Vehicle {
+        - vehicleId : String
+        - registrationNumber : String
+        - vehicleType : String
+        - ownerName : String
+    }
+
+    class ParkingSession {
+        - sessionId : String
+        - vehicleId : String
+        - spaceId : String
+        - startTime : LocalDateTime
+        - endTime : LocalDateTime
+        - active : boolean
+        - permitHolder : boolean
+        - totalCharge : BigDecimal
+    }
+
+    Space <|-- StandardSpace
+    Space <|-- AccessibleSpace
+    Space <|-- EvChargingSpace
+
+    CarPark "1" -- "0..*" Space
+    Vehicle "1" -- "0..*" ParkingSession
+    Space "1" -- "0..*" ParkingSession
+}
+
+package "Service" {
+
+    class CarParkService
+    class VehicleService
+    class SpaceService
+    class ParkingSessionService
+    class ParkingSlotService
+    class ParkingAvailabilityReportService
+}
+
+package "Repository" {
+
+    interface CrudStore
+
+    interface CarParkRepository
+    interface VehicleRepository
+    interface SpaceRepository
+    interface ParkingSessionRepository
+    interface ParkingSlotRepository
+
+    class InMemoryCarParkRepository
+    class InMemoryVehicleRepository
+    class InMemorySpaceRepository
+    class InMemoryParkingSessionRepository
+    class InMemoryParkingSlotRepository
+
+    CrudStore <|.. CarParkRepository
+    CrudStore <|.. VehicleRepository
+    CrudStore <|.. SpaceRepository
+    CrudStore <|.. ParkingSessionRepository
+    CrudStore <|.. ParkingSlotRepository
+
+    CarParkRepository <|.. InMemoryCarParkRepository
+    VehicleRepository <|.. InMemoryVehicleRepository
+    SpaceRepository <|.. InMemorySpaceRepository
+    ParkingSessionRepository <|.. InMemoryParkingSessionRepository
+    ParkingSlotRepository <|.. InMemoryParkingSlotRepository
+}
+
+' Service and repository relationships
+CarParkService --> CarParkRepository
+VehicleService --> VehicleRepository
+SpaceService --> SpaceRepository
+ParkingSessionService --> ParkingSessionRepository
+ParkingSlotService --> ParkingSlotRepository
+
+' Service dependencies
+ParkingSessionService --> VehicleService
+ParkingSessionService --> SpaceService
+ParkingSessionService --> CarParkService
+
+ParkingAvailabilityReportService --> CarParkService
+ParkingAvailabilityReportService --> SpaceService
+
+@enduml
