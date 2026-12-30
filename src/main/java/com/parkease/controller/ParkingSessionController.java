@@ -3,6 +3,9 @@ package com.parkease.controller;
 import com.parkease.model.ParkingSession;
 import com.parkease.service.ParkingSessionService;
 import io.swagger.v3.oas.annotations.Operation;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,7 +26,7 @@ public class ParkingSessionController {
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Start a new parking session")
     public ParkingSession startSession(
-            @RequestBody StartSessionRequest request) {
+            @Valid @RequestBody StartSessionRequest request) {
 
         return parkingSessionService.startSession(
                 request.vehicleId(),
@@ -48,7 +51,7 @@ public class ParkingSessionController {
     @Operation(summary = "End a parking session and calculate its charge")
     public ParkingSession endSession(
             @PathVariable String id,
-            @RequestBody EndSessionRequest request) {
+            @Valid @RequestBody EndSessionRequest request) {
 
         return parkingSessionService.endSession(
                 id,
@@ -63,12 +66,17 @@ public class ParkingSessionController {
     }
 
     public record StartSessionRequest(
+            @NotBlank(message = "Vehicle ID is required")
             String vehicleId,
+
+            @NotBlank(message = "Space ID is required")
             String spaceId,
+
             boolean permitHolder
     ) {}
 
     public record EndSessionRequest(
+            @Positive(message = "Hourly rate must be greater than zero")
             double hourlyRate
     ) {}
 }

@@ -18,6 +18,8 @@
 - Successfully established the initial ParkEase project.
 - Prepared the development environment for implementation.
 
+---
+
 ## 15 December 2026
 
 **Work Completed:**
@@ -320,6 +322,20 @@
 - Completed Swagger operation summaries for the ParkingSlotController.
 - Successfully executed all 17 automated tests.
 - Committed and pushed the latest Swagger documentation improvements to GitHub.
+
+---
+
+## 30 December 2026
+
+**Work Completed:**
+- Reviewed and updated the ParkEase UML class diagram.
+- Added the ParkingChargeStrategy interface and its Variant A and Variant B implementations.
+- Added PricingStrategyConfig and documented its relationships with the pricing strategies.
+- Reviewed the project documentation against the coursework requirements.
+
+**Outcome:**
+- Improved the UML diagram to represent the pricing strategy pattern and configuration.
+- Updated the project documentation to better reflect the implemented architecture.
 
 ---
 

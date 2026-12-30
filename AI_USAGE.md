@@ -1,20 +1,30 @@
-# AI Usage Declaration - ParkEase
+# AI Usage Declaration – ParkEase
 
 ## AI Tool Used
 
-**Tool:** ChatGPT (OpenAI)
+**Tool:** ChatGPT (OpenAI)  
+**Version:** GPT-6 (version used during development)
 
 ## Purpose of AI Assistance
 
-ChatGPT was used as a supporting tool during the development of the ParkEase parking management application. Assistance was used for:
+ChatGPT was used as a supporting tool during the development of the ParkEase parking management application for:
 
-- Understanding the coursework requirements and planning the application structure.
+- Understanding coursework requirements and planning the application structure.
 - Discussing object-oriented programming concepts, including inheritance, abstraction, polymorphism and interfaces.
-- Receiving guidance on implementing Spring Boot controllers, services, repositories and models.
-- Understanding and troubleshooting compilation errors, application errors and API issues.
-- Receiving guidance on writing and improving JUnit and Mockito tests.
+- Receiving guidance on Spring Boot controllers, services, repositories and models.
+- Troubleshooting compilation errors, application errors and API issues.
+- Understanding and improving JUnit and Mockito tests.
 - Reviewing REST API functionality, validation, exception handling and Swagger documentation.
-- Preparing project documentation, including the README, development log and UML-related content.
+- Preparing project documentation, including the README, development log and UML diagram.
+
+## AI Assistance Declaration Record
+
+| Date | Tool and version | Purpose | Prompt (summary) | What was generated | What I changed and why | Commit hash |
+|---|---|---|---|---|---|---|
+| 24–28 Dec 2026 | ChatGPT – OpenAI | Understand and implement application features | Guidance on Spring Boot architecture, OOP concepts, CRUD operations and business rules | Explanations, implementation suggestions and code examples | Adapted suggestions to the ParkEase requirements, integrated them into the project and tested the implementation | Refer to Git history |
+| 28–29 Dec 2026 | ChatGPT – OpenAI | Testing and debugging | Guidance on JUnit, Mockito, validation and exception handling | Test examples, debugging suggestions and validation guidance | Adapted tests and error handling to the actual application and executed the Maven test suite | Refer to Git history |
+| 29–30 Dec 2026 | ChatGPT – OpenAI | Project documentation | Assistance with README, DEVLOG, UML and AI declaration structure | Documentation suggestions and UML improvements | Reviewed and adjusted documentation to reflect the implemented project | Refer to Git history |
+
 
 ## Student Responsibility
 
@@ -24,6 +34,4 @@ AI-generated suggestions and code examples were reviewed, adapted where necessar
 
 ## Declaration
 
-I declare that ChatGPT was used as a supporting tool during the development of this coursework. Its use is acknowledged here, and the submitted work is presented in accordance with the coursework's requirements for declaring AI assistance.
-
-
+I declare that ChatGPT was used as a supporting tool during the development of this coursework. Its use is acknowledged in this document, and the submitted work is presented in accordance with the coursework requirements for declaring AI assistance.

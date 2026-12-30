@@ -108,4 +108,24 @@ ParkingSessionService --> CarParkService
 ParkingAvailabilityReportService --> CarParkService
 ParkingAvailabilityReportService --> SpaceService
 
+' Pricing strategy pattern
+package "Strategy" {
+    interface ParkingChargeStrategy
+    class VariantAStrategy
+    class VariantBStrategy
+
+    ParkingChargeStrategy <|.. VariantAStrategy
+    ParkingChargeStrategy <|.. VariantBStrategy
+}
+
+' Pricing configuration
+package "Configuration" {
+    class PricingStrategyConfig
+}
+
+ParkingSessionService --> ParkingChargeStrategy
+PricingStrategyConfig ..> ParkingChargeStrategy
+PricingStrategyConfig ..> VariantAStrategy
+PricingStrategyConfig ..> VariantBStrategy
+
 @enduml
